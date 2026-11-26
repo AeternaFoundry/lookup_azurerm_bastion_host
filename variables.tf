@@ -13,14 +13,6 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.bastion_host_lookup : (
-        length(v.name) <= 80
-      )
-    ])
-    error_message = "[from validate.BastionHostName: invalid when len(value) > 80]"
-  }
-  validation {
-    condition = alltrue([
-      for k, v in var.bastion_host_lookup : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -50,6 +42,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
