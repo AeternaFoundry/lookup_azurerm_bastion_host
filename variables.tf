@@ -13,6 +13,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.bastion_host_lookup : (
+        (can(regex("^[A-Za-z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9_]$", v.name))) && (length(v.name) >= 1 && length(v.name) <= 80)
+      )
+    ])
+    error_message = "all of: the name must begin with a letter or number, end with a letter, number or underscore, and may contain only letters, numbers, underscores, periods, or hyphens; must be between 1 and 80 characters"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.bastion_host_lookup : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -37,11 +45,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.bastion_host_lookup : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.bastion_host_lookup : (
         alltrue([for x in v.zones : length(x) > 0])
       )
     ])
     error_message = "must not be empty"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
